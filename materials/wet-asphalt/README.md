@@ -122,3 +122,11 @@ U runs across the full road width (repeat.x = 1), V runs down the road
 keep their 4.6 m tiling repeat) — each texture gets its own repeat.
 Roughness: gutter ~0.08 gloss, parking lane/wheel tracks ~0.15-0.25,
 center crown ~0.45-0.55.
+
+## Color grade (layered3 albedo)
+
+`layered3_wet_albedo.jpg`: layered2 albedo graded to the reference's warm
+dark brown-grey (red lifted, blue cut, slightly darker). Use with
+layered2 normal/AO and `road_wet_roughness.jpg`. Pair with a warm sun
+(~0xffe3c0) — the reference road color is half material, half warm
+daylight; a neutral/cool light will make any asphalt read grey-blue.
