@@ -102,3 +102,11 @@ stretched along V so wetness forms patchy bands down the road; orient road
 UVs with V along the road length. Same Three.js settings as v2
 (roughness 1.0 from map, scene.environment, ACES, exposure ~1.0,
 envMapIntensity ~1.3).
+
+## Layered v2 — more wetness (preferred)
+
+`layered2_wet_albedo.jpg`, `layered2_wet_roughness.jpg`,
+`layered2_wet_normal.jpg`, `puddle_mask3.png`. Same layers as above but
+much wetter to match the reference: damp gloss covers most of the road
+(roughness ~0.18), puddles ~1/3 of the surface (~0.04), dry off-grey
+concrete only in small islands (~0.80) and darker than v1.
