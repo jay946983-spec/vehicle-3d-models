@@ -137,3 +137,10 @@ daylight; a neutral/cool light will make any asphalt read grey-blue.
 steeper transitions and wider contrast (curb gloss ~0.05, dry crown
 ~0.68). Pair with envMapIntensity ~1.6 for stronger sky reflection in the
 wet bands.
+
+## Layered4 albedo (contrast)
+
+`layered4_wet_albedo.jpg`: layered3 deepened (gamma + contrast) so the
+road reads dark and rich like the reference instead of washed out. Pair
+with exposure ~0.92 and envMapIntensity ~1.2 — the washed-out look is
+mostly over-bright specular wash, not the albedo alone.
