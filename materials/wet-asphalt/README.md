@@ -73,3 +73,15 @@ Optional world-scale patchiness (breaks up tile repetition): sample
 `puddle_mask.png` in `onBeforeCompile` using world XZ / 18 m as UV and mix
 `roughnessFactor` toward 0.08 by the R channel and darken `diffuseColor` by
 the G channel. The baked wet maps already look correct without this.
+
+## v2 (preferred — matches reference closer)
+
+`asphalt_wet2_albedo.jpg`, `asphalt_wet2_roughness.jpg`,
+`asphalt_wet2_normal.jpg`, `puddle_mask2.png`.
+
+Changes vs v1: dry asphalt is a darker natural off-grey (v1 blew out to
+near-white in sun), wet/dry contrast lives mostly in the roughness map
+instead of dark albedo stains, and the puddle/damp patches are stretched
+along the V axis so wetness forms long patchy bands down the road like the
+reference. Orient the road UVs so V runs along the road length. Use
+envMapIntensity ~1.3 and exposure ~1.0 with v2.
