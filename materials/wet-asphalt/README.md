@@ -130,3 +130,10 @@ dark brown-grey (red lifted, blue cut, slightly darker). Use with
 layered2 normal/AO and `road_wet_roughness.jpg`. Pair with a warm sun
 (~0xffe3c0) — the reference road color is half material, half warm
 daylight; a neutral/cool light will make any asphalt read grey-blue.
+
+## Road-space roughness v2 (more pop)
+
+`road_wet_roughness2.jpg`: same placement as `road_wet_roughness.jpg` but
+steeper transitions and wider contrast (curb gloss ~0.05, dry crown
+~0.68). Pair with envMapIntensity ~1.6 for stronger sky reflection in the
+wet bands.
