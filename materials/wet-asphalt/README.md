@@ -85,3 +85,20 @@ instead of dark albedo stains, and the puddle/damp patches are stretched
 along the V axis so wetness forms long patchy bands down the road like the
 reference. Orient the road UVs so V runs along the road length. Use
 envMapIntensity ~1.3 and exposure ~1.0 with v2.
+
+## Layered set (Asphalt 025 C + dry concrete + puddles)
+
+Base layer: **Asphalt 025 C** from ambientCG (procedural, dark wet asphalt,
+CC0): `asphalt025c_albedo.jpg`, `asphalt025c_roughness.jpg`,
+`asphalt025c_normal.jpg`, `asphalt025c_ao.jpg`.
+Source: https://ambientcg.com/view?id=Asphalt025C
+
+Layered blend (`layered_wet_albedo.jpg`, `layered_wet_roughness.jpg`,
+`layered_wet_normal.jpg`): dry areas show natural off-grey dry concrete
+(Asphalt 020 L, roughness ~0.88), damp bands blend to the dark wet 025 C
+(roughness ~0.25), and puddle patches layered on top are near-mirror
+(roughness ~0.05, flattened normal). Blend mask is `puddle_mask2.png`,
+stretched along V so wetness forms patchy bands down the road; orient road
+UVs with V along the road length. Same Three.js settings as v2
+(roughness 1.0 from map, scene.environment, ACES, exposure ~1.0,
+envMapIntensity ~1.3).
