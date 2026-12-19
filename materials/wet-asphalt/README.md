@@ -1,0 +1,75 @@
+# Wet asphalt PBR (CC0)
+
+Base material: **Asphalt 020 L** from ambientCG (surface photogrammetry,
+ca. 4.6 m × 4.6 m tile), licensed **CC0 1.0** — no attribution required.
+Source: https://ambientcg.com/view?id=Asphalt020L
+License: https://docs.ambientcg.com/license/
+
+The `*_wet_*` maps and `puddle_mask.png` were derived from that CC0 set:
+a tileable large-scale puddle/damp mask darkens the albedo, drops roughness
+to ~0.05–0.12 in standing water and ~0.30 in damp areas, and flattens the
+normal map inside puddles (water surface is flat). Dry areas keep the
+original photogrammetry roughness, so the road reads patchy wet/dry instead
+of uniformly glossy — uniform low roughness is what creates the fake
+reflection "bands".
+
+## Maps (2K)
+
+| File | Use |
+|---|---|
+| `asphalt_wet_albedo.jpg` | map (sRGB) |
+| `asphalt_wet_roughness.jpg` | roughnessMap (linear) |
+| `asphalt_wet_normal.jpg` | normalMap, OpenGL (linear) |
+| `asphalt_ao.jpg` | aoMap (linear, needs uv2/aoMap channel) |
+| `asphalt_albedo.jpg` / `asphalt_roughness.jpg` / `asphalt_normal.jpg` | dry originals |
+| `puddle_mask.png` | R = puddle, G = damp, B = raw noise (for shader blending at world scale) |
+
+## Three.js usage
+
+```js
+const base = 'https://raw.githubusercontent.com/jay946983-spec/vehicle-3d-models/main/materials/wet-asphalt/';
+const tex = (name, srgb = false) => {
+  const t = new THREE.TextureLoader().load(base + name);
+  t.wrapS = t.wrapT = THREE.RepeatWrapping;
+  t.anisotropy = renderer.capabilities.getMaxAnisotropy();
+  if (srgb) t.colorSpace = THREE.SRGBColorSpace;
+  return t;
+};
+// Tile is 4.6 m: repeat = roadSizeMeters / 4.6 per axis.
+const repeatX = roadWidth / 4.6, repeatY = roadLength / 4.6;
+const map = tex('asphalt_wet_albedo.jpg', true);
+const roughnessMap = tex('asphalt_wet_roughness.jpg');
+const normalMap = tex('asphalt_wet_normal.jpg');
+const aoMap = tex('asphalt_ao.jpg');
+[map, roughnessMap, normalMap, aoMap].forEach(t => t.repeat.set(repeatX, repeatY));
+
+const roadMat = new THREE.MeshStandardMaterial({
+  map, roughnessMap, normalMap, aoMap,
+  roughness: 1.0,          // roughness comes from the map, do not scale it down
+  metalness: 0.0,
+  envMapIntensity: 1.1,    // needs scene.environment (sky HDRI / RoomEnvironment)
+  normalScale: new THREE.Vector2(0.7, 0.7),
+});
+```
+
+Key points that fix the banding:
+
+1. **Never set a single low `roughness` value** for the whole road — that is
+   what makes straight reflection bands. Roughness must vary per-pixel:
+   puddles near-mirror, damp mid, dry rough.
+2. **Give the scene an environment map** (`scene.environment` from an HDRI or
+   PMREM RoomEnvironment). Without it, low-roughness areas have nothing to
+   reflect except the sun, so you only get a specular streak.
+3. **ACES tone mapping + sRGB output**, exposure ~1.0–1.15, so the sky
+   reflection in puddles rolls off instead of clipping to white bands.
+4. Keep road markings as separate geometry/decals slightly above the surface
+   (polygonOffset), not painted into the albedo — markings are rougher than
+   wet asphalt and should not mirror.
+5. For true reflections of cars/buildings in puddles, add a planar reflector
+   or SSR pass masked by `puddle_mask.png` R channel. Env-map reflection
+   alone only reflects the sky, which is most of the reference look.
+
+Optional world-scale patchiness (breaks up tile repetition): sample
+`puddle_mask.png` in `onBeforeCompile` using world XZ / 18 m as UV and mix
+`roughnessFactor` toward 0.08 by the R channel and darken `diffuseColor` by
+the G channel. The baked wet maps already look correct without this.
