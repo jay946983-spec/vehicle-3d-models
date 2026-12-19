@@ -110,3 +110,15 @@ envMapIntensity ~1.3).
 much wetter to match the reference: damp gloss covers most of the road
 (roughness ~0.18), puddles ~1/3 of the surface (~0.04), dry off-grey
 concrete only in small islands (~0.80) and darker than v1.
+
+## Road-space wetness (placement fix)
+
+In the reference there are no visible puddle shapes: wetness sits in the
+gutters by the curbs, the parking lanes and the wheel tracks, with a
+drier crowned center and smooth transitions everywhere.
+`road_wet_roughness.jpg` + `road_wetness_mask.png` encode that placement:
+U runs across the full road width (repeat.x = 1), V runs down the road
+(repeat.y = roadLength / 18). Use with the layered2 albedo/normal (which
+keep their 4.6 m tiling repeat) — each texture gets its own repeat.
+Roughness: gutter ~0.08 gloss, parking lane/wheel tracks ~0.15-0.25,
+center crown ~0.45-0.55.
