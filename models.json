@@ -103,6 +103,19 @@
       "sizeBytes": 961256,
       "rawUrl": "https://raw.githubusercontent.com/jay946983-spec/vehicle-3d-models/main/models/city-buildings.glb",
       "optimized": "Meshopt geometry compression + WebP textures (gltf-transform); node/part structure preserved. Requires MeshoptDecoder in Three.js."
+    },
+    {
+      "id": "tree",
+      "name": "Tree Animate",
+      "author": "Node_\u03bbrt",
+      "file": "models/tree.glb",
+      "source": "https://sketchfab.com/3d-models/tree-animate-f0f9eb5e6c104bbb8e1f41c97019e6f2",
+      "license": "CC BY 4.0",
+      "licenseUrl": "http://creativecommons.org/licenses/by/4.0/",
+      "attribution": "\"Tree Animate\" (https://skfb.ly/oy78T) by Node_\u03bbrt is licensed under Creative Commons Attribution (http://creativecommons.org/licenses/by/4.0/).",
+      "sizeBytes": 2091768,
+      "rawUrl": "https://raw.githubusercontent.com/jay946983-spec/vehicle-3d-models/main/models/tree.glb",
+      "optimized": "Meshopt geometry compression + WebP textures (gltf-transform); node/part structure preserved. Requires MeshoptDecoder in Three.js."
     }
   ]
 }

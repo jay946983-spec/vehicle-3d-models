@@ -23,3 +23,6 @@
 
 - "Low-poly City Buildings" (https://skfb.ly/oMrLu) by smooth998 is licensed under Creative Commons Attribution (http://creativecommons.org/licenses/by/4.0/).
   Source: https://sketchfab.com/3d-models/low-poly-city-buildings-e0209ac5bb684d2d85e5ade96c92d2ff
+
+- "Tree Animate" (https://skfb.ly/oy78T) by Node_λrt is licensed under Creative Commons Attribution (http://creativecommons.org/licenses/by/4.0/).
+  Source: https://sketchfab.com/3d-models/tree-animate-f0f9eb5e6c104bbb8e1f41c97019e6f2
